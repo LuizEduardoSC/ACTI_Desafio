@@ -1,21 +1,23 @@
-# 💻 Projeto Full Stack — React, Spring Boot e SQL
+# 💻 Projeto Full Stack — Gerenciamento de Parceiros (React, Spring Boot e SQL)
 
-Este repositório contém um projeto completo com:
+Este repositório contém uma solução robusta e moderna para o cadastro de parceiros comerciais, integrando tecnologias de ponta no frontend e backend, com foco em usabilidade e automação.
 
-- **Frontend**: Aplicação web desenvolvida em React com Vite, utilizando Bootstrap para o design.
-- **Backend**: API REST construída com Java 17 e Spring Boot 3.5.4.
-- **Banco de Dados**: Scripts SQL para criação de tabelas e procedures no MySQL.
+- **Frontend**: SPA desenvolvida em React 19 com Vite, utilizando Bootstrap 5 para um design responsivo e `react-imask` para formatação dinâmica de campos.
+- **Backend**: API REST de alta performance construída com Java 17 e Spring Boot 3.5, seguindo as melhores práticas de arquitetura.
+- **Banco de Dados**: MySQL 8.0 com lógica de persistência otimizada via Stored Procedures.
+- **Infraestrutura**: Configuração completa com Docker e Docker Compose para orquestração simplificada de todos os serviços.
 
 ---
 
 ## 📁 Estrutura do Projeto
 
 ```text
-projeto/
-├── frontend/         → Interface web (React + Vite)
-├── backend/          → API REST (Spring Boot)
-├── banco/            → Scripts SQL para o banco de dados
-├── README.md         → Documentação do projeto
+projeto-parceiros/
+├── frontend/         → Interface web em React + Vite
+├── backend/          → API REST em Spring Boot
+├── banco/            → Scripts SQL (Tabelas e Procedures)
+├── docker-compose.yml → Orquestração de containers (DB, API, Web)
+├── README.md         → Documentação completa
 └── .gitignore        → Arquivos ignorados pelo Git
 ```
 
@@ -23,56 +25,63 @@ projeto/
 
 ## 🚀 Como Executar o Projeto
 
-### 🔧 Backend — Spring Boot
+Você pode rodar o projeto de duas formas: utilizando **Docker** (recomendado para testes rápidos) ou **Manualmente** (ideal para desenvolvimento).
 
-1. Certifique-se de ter o **JDK 17** e o **Maven** instalados.
-2. Navegue até a pasta `backend`.
-3. Configure a conexão com o banco de dados no arquivo `src/main/resources/application.properties`:
+### 🐋 Via Docker (Recomendado)
 
-   ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/db_acti
-   spring.datasource.username=seu_usuario
-   spring.datasource.password=sua_senha
-   spring.jpa.hibernate.ddl-auto=update
+Certifique-se de ter o **Docker** e o **Docker Compose** instalados.
+
+1. Na raiz do projeto, execute:
+   ```bash
+   docker-compose up --build
    ```
+2. O Docker irá subir:
+   - **Banco de Dados**: MySQL (porta 3306)
+   - **Backend**: API (porta 8080)
+   - **Frontend**: Web (porta 5173)
+3. Acesse a aplicação em: `http://localhost:5173/`
 
-4. Execute o projeto usando o Maven ou sua IDE de preferência:
+### 🔧 Manualmente (Desenvolvimento)
+
+#### 🗃 1. Banco de Dados — MySQL
+1. Inicie seu MySQL local (ou container isolado).
+2. Execute os scripts na ordem:
+   - `banco/criar_tabelas.sql`
+   - `banco/procedures.sql`
+3. Configure o banco `parceiros_db` no `backend/src/main/resources/application.properties`.
+
+#### ☕ 2. Backend — Spring Boot
+1. Navegue até `backend/`.
+2. Compile e execute:
    ```bash
    ./mvnw spring-boot:run
    ```
-5. A API estará disponível em `http://localhost:8080`.
+3. A API estará em `http://localhost:8080`.
 
-### 🌐 Frontend — React
-
-1. Certifique-se de ter o **Node.js** instalado.
-2. Navegue até a pasta `frontend`.
-3. Instale as dependências:
+#### ⚛ 3. Frontend — React
+1. Navegue até `frontend/`.
+2. Instale e execute:
    ```bash
    npm install
-   ```
-4. Inicie o servidor de desenvolvimento:
-   ```bash
    npm run dev
    ```
-5. A aplicação estará disponível em `http://localhost:5173/`.
-
-### 🗃 Banco de Dados — MySQL
-
-1. Abra seu cliente SQL (ex: MySQL Workbench).
-2. Execute primeiro o script de criação das tabelas em `banco/criar_tabelas.sql`.
-3. Em seguida, execute o script de procedures em `banco/procedures.sql`.
-
-O banco de dados configurado por padrão é o `db_acti`.
+3. Acesse `http://localhost:5173/`.
 
 ---
 
-## 📌 Funcionalidades
+## 📌 Funcionalidades em Destaque
 
-- Cadastro e gerenciamento de parceiros.
-- Validação de formulários no frontend com **React Hook Form** e **Yup**.
-- Integração completa via API REST com **Axios**.
-- Persistência de dados segura com **MySQL** e **Spring Data JPA**.
-- Uso de **Stored Procedures** para inserção otimizada de dados.
+- **✨ Automação de Dados**:
+  - **Consulta de CEP**: Digite o CEP e os campos de endereço (Logradouro, Bairro, Município, UF) são preenchidos automaticamente via integração com ViaCEP.
+  - **Consulta de CNPJ**: Ao digitar um CNPJ completo, o sistema consulta a API do ReceitaWS (através do backend) para preencher a Razão Social e Nome Fantasia automaticamente.
+- **🛡 Validação e Segurança**:
+  - Máscaras dinâmicas aplicadas em tempo real para CPF/CNPJ, CEP e Telefones.
+  - Validação rigorosa no frontend com **React Hook Form** e **Yup**.
+  - Tratamento de exceções customizado no backend para erros de integridade.
+- **⚡ Performance e Arquitetura**:
+  - **Stored Procedures**: Lógica de inserção delegada ao banco para garantir atomicidade e performance.
+  - **CORS Configurado**: Comunicação segura e permitida entre frontend e backend.
+  - **DTOs**: Camada de transferência de dados limpa e desacoplada da persistência.
 
 ---
 
@@ -80,10 +89,11 @@ O banco de dados configurado por padrão é o `db_acti`.
 
 | Camada       | Tecnologias                                      |
 |--------------|--------------------------------------------------|
-| **Frontend** | React 19, Vite, Axios, Bootstrap, React Hook Form |
-| **Backend**  | Java 17, Spring Boot 3.5, Spring Data JPA, Maven |
-| **Banco**    | MySQL, Stored Procedures                         |
-| **Outros**   | Git, GitHub, Lombok                              |
+| **Frontend** | React 19, Vite, Axios, Bootstrap 5, React Hook Form, Yup, React IMask |
+| **Backend**  | Java 17, Spring Boot 3.5, Spring Data JPA, Java HTTP Client, Maven |
+| **Banco**    | MySQL 8.0, Stored Procedures                         |
+| **DevOps**   | Docker, Docker Compose                           |
+| **Outros**   | Lombok, Git, GitHub                              |
 
 ---
 
@@ -96,8 +106,6 @@ O banco de dados configurado por padrão é o `db_acti`.
 ---
 
 ## 📬 Contato
-
-Se quiser trocar ideias ou colaborar:
 
 - **LinkedIn**: [https://www.linkedin.com/in/luiz-eduardosc/](https://www.linkedin.com/in/luiz-eduardosc/)
 - **Email**: [luizeduardoedd1@gmail.com](mailto:luizeduardoedd1@gmail.com)

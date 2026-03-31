@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Banco de Dados
+  db:
+    image: mysql:8.0
+    container_name: mysql-parceiros
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: parceiros_db
+    ports:
+      - "3306:3306"
+    volumes:
+      # MAPEAMENTO ESSENCIAL AQUI:
+      - ./banco:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 10
+
+  # O seu Backend (Spring Boot)
+  backend:
+    build: ./backend
+    container_name: parceiros-api
+    # VERIFIQUE ESTAS DUAS LINHAS ABAIXO:
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/parceiros_db?allowPublicKeyRetrieval=true&useSSL=false
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+
+  # O seu Frontend (React + Vite)
+  frontend:
+    build: ./frontend
+    container_name: parceiros-web
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

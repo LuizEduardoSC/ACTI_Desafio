@@ -1,10 +1,10 @@
-CREATE DATABASE IF NOT EXISTS db_acti
+CREATE DATABASE IF NOT EXISTS parceiros_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
   
-  USE db_acti;
+USE parceiros_db;
   
-  DROP TABLE IF EXISTS parceiros;
+DROP TABLE IF EXISTS parceiros;
 
 CREATE TABLE parceiros (
   id INT AUTO_INCREMENT PRIMARY KEY,
